@@ -4,56 +4,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>For Yangchen · Happy New Year 2027</title>
 <style>
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse at center,#230b22,#0a0411 78%);color:#ffdaea;text-align:center;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
-canvas,main{position:fixed;inset:0;width:100%;height:100%}
-main{display:grid;place-items:center;pointer-events:none;text-shadow:0 0 22px #ff629644}
-h1,h2,b{font-weight:400;font-style:italic;margin:0}
-h1{font-size:min(6vw,11vh)}
-article{position:absolute;left:48%;width:48%;top:11%;font-size:min(2.43vw,4.3vh);line-height:1.46;opacity:0}
-h2{font-size:1.78em;margin-bottom:.46em}
-b{display:block;font-size:1.36em}
-p{margin:0 0 1.25em}
-section{position:absolute;width:100%}
-nav{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:9px;align-items:center;padding:3px 12px;border-radius:30px;background:#140918d9;border:1px solid #ffd7ee35;transition:opacity .4s;color:#ffe3f1;font:12px system-ui}
-nav.idle:not(:focus-within):not(:hover){opacity:0}
-button{border:none;cursor:pointer;background:none;color:inherit;font:20px Georgia;width:34px;height:34px;padding:5px}
-svg{width:18px;fill:currentColor}
-input{width:min(42vw,330px);accent-color:#fc89b7;cursor:pointer}
-time{white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-aspect-ratio:1/1){
-article{width:100%;left:0;top:45%;font-size:min(4.6vw,2.48dvh)}
-h1{font-size:8.4vw}
-h2{margin-bottom:.25em}
-p{margin-bottom:.85em}
-}
-canvas{touch-action:none}
-aside{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;display:flex;align-items:center;background:#170918bf;border:1px solid #ffd7ee38;border-radius:25px;padding:2px}
-aside button{width:40px;height:38px}
-#scale{font:14px system-ui;width:58px}
-button:hover{background:#ffadce26;border-radius:24px}
-button:disabled{opacity:.38}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:radial-gradient(ellipse at 50% 38%,#300e28,#0b0512 75%);color:#ffe0ec;font:16px Georgia,serif;text-align:center;overflow:hidden}
+canvas{width:100%;height:100%;position:fixed;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:fixed;left:0;width:100%;pointer-events:none}header{top:4vh}small{letter-spacing:.28em;font:11px system-ui;color:#fca7c7}h1{font:italic clamp(26px,4.6vmin,60px) Georgia;margin:.25em}
+footer{bottom:max(3vh,env(safe-area-inset-bottom));font:13px system-ui;color:#edb8cf}nav{display:flex;justify-content:center;gap:6px;margin-top:10px}
+button{pointer-events:auto;background:#281223ee;color:#ffdaec;border:1px solid #f6afcd48;border-radius:28px;min-width:42px;height:42px;font:18px Georgia;cursor:pointer}
+button:hover{background:#52203a}#letter{padding:0 16px;font:italic 16px Georgia}#reset{font:14px system-ui;min-width:58px}
+dialog{background:#210d20;color:#ffdae8;border:1px solid #a45b79;border-radius:24px;width:min(94vw,500px);padding:25px;line-height:1.55}dialog::backdrop{background:#090310ce}b,h2{font-style:italic;font-weight:400;font-size:1.4em}#note{position:fixed;left:50%;top:18%;transform:translateX(-50%);background:#210b1ff2;border-radius:20px;padding:8px 18px;font-size:22px;pointer-events:none;white-space:nowrap}#note:empty{display:none}
 </style>
-<canvas aria-label="A rose made of 22,000 declarations of love in 32 languages"></canvas>
-<main>
-<h1>I love you, Yangchen</h1>
-<article>
-<h2>Happy New Year 2027</h2>
+<canvas aria-label="Interactive 3D rose made of 22,000 love messages in 32 languages"></canvas>
+<header><small>HAPPY NEW YEAR · 2027</small><h1>I love you, Yangchen</h1></header>
+<div id="note" aria-live="polite"></div>
+<footer>Drag to rotate · Pinch to zoom · Tap a petal
+<nav><button id="less" aria-label="Zoom out">−</button><button id="reset" title="Reset view">1×</button><button id="more" aria-label="Zoom in">+</button><button id="letter">♡ Letter</button></nav></footer>
+<dialog><h2>Happy New Year 2027</h2>
 <section><b>Yangchen,</b>
 <p>I wrote “I love you” in 32 languages<br>and still couldn’t find a way to say<br>how much it means to have you in my life.</p>
 <p>You’re the person I want to tell first<br>when something good happens,<br>even if it’s something silly.</p></section>
 <section><p>In 2027, I hope you get the good news<br>you’ve been waiting for, the courage to try<br>something new, and a thousand little<br>reasons to smile.</p>
 <p>And when we’re old and grey, I hope<br>we’re still laughing at the same silly things.</p>
 <b>I love you, Yangchen</b></section>
-</article>
-</main>
-<aside aria-label="Zoom controls"><button id="less" aria-label="Zoom out">−</button><button id="scale" title="Reset zoom" aria-label="Reset zoom">1×</button><button id="more" aria-label="Zoom in">+</button></aside>
-<nav aria-label="Animation controls">
-<button id="play" aria-label="Pause"><svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button>
-<input type="range" aria-label="Time in seconds" min="0" max="79" value="0" step=".1">
-<time></time><button id="again" aria-label="Replay" title="Replay">↻</button>
-</nav>
+<form method="dialog"><button>×</button></form></dialog>
 <script>
 'use strict';
 const words=[
@@ -61,227 +32,165 @@ const words=[
 'Jeg elsker dig','Jeg elsker deg','Rakastan sinua','Ég elska þig','Kocham cię','Miluji tě','Ľúbim ťa','Szeretlek',
 'Te iubesc','Volim te','Σ’ αγαπώ','Seni seviyorum','Я тебя люблю','Я тебе кохаю','أحبك','Nakupenda',
 '我爱你','愛してる','사랑해','Anh yêu em','Mahal kita','Aku cinta kamu','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ','Mi amas vin'];
-const $=s=>document.querySelector(s), canvas=$('canvas'),ctx=canvas.getContext('2d'),
-nav=$('nav'),range=$('input'),play=$('#play'),pages=document.querySelectorAll('section');
-const {sin,cos,pow,min,max,PI}=Math, tau=2*PI;
-function ease(a,b,t){let x=min(1,max(0,(t-a)/(b-a)));return x*x*(3-2*x)}
-// Cache the lettering at several light levels to avoid shaping text on every frame.
-const atlas=document.createElement('canvas'),ink=atlas.getContext('2d');
-const colors=['#670936','#a70c50','#d61162','#fa227e','#ff50a4','#ff8fcb','#ffe2ee','#217763','#56c59b'];
-atlas.width=256*colors.length;atlas.height=64*words.length;
-ink.font='bold 46px "Times New Roman",serif';ink.textAlign='center';
-colors.forEach((c,i)=>{ink.fillStyle=c;words.forEach((w,j)=>ink.fillText(w,i*256+128,j*64+47,240))});
-// Downsample once for tiny type so fine strokes stay smooth during rotation.
-const maps=[atlas];
-for(let i=1;i<=4;i++){
- const m=document.createElement('canvas');m.width=atlas.width>>i;m.height=atlas.height>>i;
- m.getContext('2d').drawImage(maps[i-1],0,0,m.width,m.height);maps.push(m);
-}
-let W,H,D,portrait,z=1,tx=0,ty=0;
-function resize(){
- W=innerWidth;H=innerHeight;D=min(2,devicePixelRatio,2400/max(W,H));
- canvas.width=W*D;canvas.height=H*D;portrait=W<=H;
-}
-resize();
-let seed=2027;
-const rand=()=> (seed=seed*16807%2147483647)/2147483647;
-const stars=Array.from({length:600},()=>[rand(),rand(),rand()]);
-// Each petal carries 50 rows of ten phrases. The permutation cycles through all languages.
-const petals=Array.from({length:44},(_,i)=>({
- f:(i+1)/44,angle:i*2.39996323,
- labels:Array.from({length:500},(_,j)=>((500*i+j)*13+7)%words.length)
-}));
-function label(id,color,x,y,w,h,angle,alpha=1){
- const a=cos(angle)*D,b=sin(angle)*D;
- const X=x*z+tx,Y=y*z+ty,pad=(w+h)*z;
- if(X < -pad || X>W+pad || Y < -pad || Y>H+pad)return;
- ctx.setTransform(a*z,b*z,-b*z,a*z,X*D,Y*D);ctx.globalAlpha=alpha;
- const size=w*D*z,level=size<20?4:size<40?3:size<80?2:size<160?1:0;
- ctx.drawImage(maps[level],color*(256>>level),id*(64>>level),256>>level,64>>level,-w/2,-h/2,w,h);
-}
-function opening(t){
- const zoom=ease(2.6,4.8,t),s=min(W/1600,H/900),pitch=s*83*(1+.46*zoom);
- for(let j=-14;j<=14;j++){
-  let y=H/2+j*pitch;
-  if(y< -pitch||y>H+pitch)continue;
-  for(let i=-12;i<=12;i++){
-   let x=W/2+(i+(j%2)*.5)*pitch*3.25+(j%3-1)*t*16;
-   let a=(.33+.25*randStatic(i,j))*ease(.06,.2,Math.abs(y/H-.5))*(1-zoom);
-   label((1152+i*7+j*13)%32,6,x,y,pitch*2.36,pitch*.42,0,a);
-  }
- }
-}
-function randStatic(i,j){return .5+.5*sin(i*17+j*53)}
-function closeup(t){
- const fade=ease(3,4.5,t)*(1-ease(37,39.7,t));
- const radius=max(W*.72,H*.83)*(1-.58*ease(35,40,t));
- const pitch=radius*.12, travel=t*1.05;
- for(let j=-19;j<20;j++){
-  let v=(j+travel%1)*.118;
-  if(Math.abs(v)>1.48)continue;
-  let row=j-Math.floor(travel),y=H*.34+radius*sin(v),r=radius*cos(v);
-  for(let i=-7;i<=7;i++){
-   let u=i*.306+((t*.33+row*.47)% .306),x=W*.5+r*sin(u);
-   if(Math.abs(u)>1.55||x< -pitch*2||x>W+pitch*2)continue;
-   let id=(3200+i+row*11+Math.floor((t*.33+row*.47)/.306))%32;
-   if((id%4)==1)id=0;
-   label(id,Math.round(3.3-1.6*sin(v)+.35*sin(i+row)),x,y,r*.31*cos(u),pitch*cos(v)*.94,
-    Math.atan2(sin(u)*sin(v)*.42,cos(u)),fade*(.28+.72*cos(u)));
-  }
- }
-}
-function stem(x,y,R,alpha){
- ctx.setTransform(D*z,0,0,D*z,D*tx,D*ty);ctx.globalAlpha=alpha;
- ctx.strokeStyle='#114739';ctx.lineWidth=R*.045;ctx.lineCap='round';
- ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-R*.08,y+.65*R,x+.09*R,y+R,x+.07*R,y+1.39*R);ctx.stroke();
- for(let i=0;i<64;i++)label(0,i%3?7:8,x+R*(.07*i/64-.038*sin(i/13)),y+i*.0216*R,.046*R,.021*R,0,alpha);
- for(let l=0;l<4;l++){
-  let side=l%2?1:-1,base=.63+l*.19,len=.4+l*.048;
-  for(let i=0;i<26;i++){
-   let v=(i+.5)/26,w=pow(sin(PI*v),.78)*len*.27;
-   for(let k=-3;k<=3;k++){
-    let u=k/3;
-    label(0,k===0?8:7,x+R*(.035+side*(v*len*.84+u*w*.63)),y+R*(base-len*(v*.75+.14*sin(v*PI))+u*w*.78),len*R*.074,w*R*.47,-side*(.72+.32*cos(v*PI)),alpha*(.78+.18*u));
-   }
-  }
- }
-}
-function rose(t){
- const bloom=ease(40,46,t),end=ease(49,54,t),fade=ease(37,39.7,t),
- tilt=.07+.88*ease(41,45,t)-.63*end,st=sin(tilt),ct=cos(tilt),
- R=(1-end)*min(W*.44,H*(.39+.156*bloom))*(1+.91*(1-ease(37,40,t)))+end*(portrait?min(W*.43,H*.155):min(W*.211,H*.378)),
- x=W*(.5-(portrait?0:.26)*end),y=H*(.41+.08*bloom-end*(portrait?.315:.15));
- stem(x,y,R,fade);
- const spin=t*.24- max(0,t-45)*.24;
- for(const p of petals)p.z=p.f*(sin(p.angle+spin)*(1-.94*bloom)-.93*bloom);
- petals.sort((a,b)=>a.z-b.z);
- for(const p of petals){
-  const f=p.f,open=ease(0,.78,bloom-.19*f),a=p.angle+spin;
-  // Radial curl, cupped edges and a scalloped lip change continuously as petals open.
-  function point(u,v){
-   let q=a+u*(.66+.23*(1-f))+.56*(1-v)+.18*f,
-   lip=v**5*(.018*sin(6*u+a*4)+.014*cos(11*u-a)),
-   r=f*((1-open)*(.09+.69*sin(2.57*v))+open*(.05+.95*v**.84))*(1-.24*u*u)+lip*f,
-   h=(1-open)*(.83-1.79*v+.37*f*v+.39*u*u*v)+open*(.25*(1-v)+.29*(f-.75)*v+f*(.20*u*u*v-.20*sin(PI*v)+lip+.055*cos(3*a)*v));
-   return [x+R*r*cos(q),y+R*(h*ct+r*sin(q)*st)];
-  }
-  ctx.setTransform(D*z,0,0,D*z,D*tx,D*ty);ctx.globalAlpha=fade;
-  ctx.fillStyle='#100414';ctx.beginPath();
-  for(let k=0;k<=16;k++)ctx.lineTo(...point(-1,k/16));
-  for(let k=0;k<=20;k++)ctx.lineTo(...point(k/10-1,1));
-  for(let k=16;k>=0;k--)ctx.lineTo(...point(1,k/16));
-  ctx.fill();
-  let last;
-  for(let j=0;j<=50;j++){
-   const v=j<=40?j*.016:.64+(j-40)*.036,pts=[];
-   for(let k=0;k<=10;k++)pts.push(point(k*.2-1,v));
-   if(last){
 
-    for(let k=0;k<10;k++){
-     let [X,Y]=pts[k],dx=pts[k+1][0]-X,dy=pts[k+1][1]-Y,
-     w=Math.hypot(dx,dy),h=Math.abs(dx*(Y-last[k][1])-dy*(X-last[k][0]))/(w||1);
-     if(h<.35||w<.6)continue;
-     let shade=min(6,max(0,Math.floor(.85+2.8*v+2.55*v**8+.57*sin(3*a+k*.3)+.46*cos(5*a))));
-     label(p.labels[(j-1)*10+k],shade,(X+pts[k+1][0]+last[k][0]+last[k+1][0])/4,
-      (Y+pts[k+1][1]+last[k][1]+last[k+1][1])/4,w*1.04,min(w*.57,h*1.68),Math.atan2(dy,dx),fade);
-    }
-   }
-   last=pts;
+const $=s=>document.querySelector(s),c=$('canvas'),{sin,cos,PI,min,max,hypot}=Math;
+let yaw=0,pitch=.48,zoom=1,panX=0,panY=0,hold=0,last=0;
+const atlas=document.createElement('canvas');atlas.width=512;atlas.height=4096;
+const ink=atlas.getContext('2d');ink.font='bold 88px Georgia,serif';ink.textAlign='center';ink.fillStyle='#fff';
+words.forEach((w,i)=>ink.fillText(w,256,i*128+92,480));
+const mesh=[],centers=[];
+function surface(rows,cols,point,green=false){
+ let prev;
+ for(let j=0;j<=rows;j++){
+  const row=Array.from({length:cols+1},(_,k)=>point(k/cols*2-1,j/rows));
+  if(j)for(let i=0;i<cols;i++){
+   const id=green?-1:(centers.length*13+7)%32;
+   const a=row[i],b=row[i+1],d=prev[i],e=prev[i+1];
+   if(!green)centers.push([(a[0]+e[0])/2,(a[1]+e[1])/2,(a[2]+e[2])/2,id]);
+   function vertex(p,u,v){mesh.push(...p,1-u,(max(id,0)+v)/32,green?1:0)}
+   vertex(a,0,0);vertex(d,0,1);vertex(b,1,0);vertex(b,1,0);vertex(d,0,1);vertex(e,1,1);
   }
+  prev=row;
  }
 }
-let still=false;
-function draw(t){
- if(!still||t<54){
- ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#ffafdb';
- for(let [x,y,z] of stars){ctx.globalAlpha=.1+.18*z*(1+sin(t+z*40));ctx.fillRect(x*W,y*H,1.3*z,1.3*z)}
- if(t<4.8)opening(t);
- if(t>3&&t<39.7)closeup(t);
- if(t>37)rose(t);
+for(let i=0;i<44;i++){
+ const f=(i+2)/45,A=i*2.39996323;
+ surface(25,20,(u,v)=>{
+  const q=A+u*(.8-.18*f)+.85*(1-v),edge=v**6,
+  r=f*(.06+.94*v**1.55)*(1-.23*u*u)+.018*edge*f*sin(7*u+A),
+  y=.19-.44*(1-v)+.37*v*(1-f)-.14*f*edge+.16*u*u*v*f+.04*sin(A*5+4*u)*edge;
+  return [r*cos(q),y,r*sin(q),.18+.54*v+.32*edge+.08*cos(A*3+u*4)];
+ });
+}
+surface(50,14,(u,v)=>[.045*sin(5*v)+.022*cos(PI*u),-1.46+1.4*v,.022*sin(PI*u),.46+.26*cos(PI*u)],true);
+for(let i=0;i<5;i++){
+ const a=i*2.57,l=.65-.045*i;
+ surface(32,16,(u,v)=>{
+ const w=l*.33*u*sin(PI*v),r=v*l;
+ return [.045*sin(5*(.15+i*.14))+r*cos(a)-w*sin(a),-1.25+i*.19+.35*v+.09*sin(PI*v)-.1*u*u*sin(PI*v),r*sin(a)+w*cos(a),.55+.22*(1-Math.abs(u))+.1*cos(28*v+4*Math.abs(u))];
+ },true);
+}
+const gl=c.getContext('webgl',{alpha:true,antialias:true});
+let render;
+if(gl){
+ const program=gl.createProgram();
+ function shader(type,src){
+  const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(program,s);
  }
- still=t>=54;
- $('h1').style.opacity=1-ease(2.4,3.6,t);
- $('article').style.opacity=ease(52,54,t);
- pages[0].style.opacity=1-ease(64,65,t);
- pages[1].style.opacity=ease(65,66,t);
- range.value=t;
- $('time').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+' / 1:19';
+ shader(gl.VERTEX_SHADER,`attribute vec4 pos;attribute vec3 uv;uniform vec4 rot,view;uniform vec2 shift;
+ varying vec3 tex;varying float light;
+ void main(){
+ vec3 p=pos.xyz;
+ float x=p.x*rot.x+p.z*rot.y,z=p.z*rot.x-p.x*rot.y;
+ float y=p.y*rot.z-z*rot.w;
+ z=p.y*rot.w+z*rot.z;
+ gl_Position=vec4(x*view.x+shift.x,y*view.y+shift.y,-z*.5,1.);
+ tex=uv;light=pos.w;}`);
+ shader(gl.FRAGMENT_SHADER,`precision highp float;varying vec3 tex;varying float light;uniform sampler2D letters;
+ void main(){
+ float t=texture2D(letters,tex.xy).a;
+ vec3 pink=mix(vec3(.69,.015,.23),vec3(1.,.23,.55),light);
+ pink=mix(pink,vec3(1.,.79,.88),smoothstep(.83,1.08,light));
+ vec3 color=pink*(.10+.22*pow(light,5.)+t*2.65)*light;
+ if(tex.z>.5)color=vec3(.08,.56,.39)*light*(.64+.32*t);
+ gl_FragColor=vec4(color*vec3(1.45,.85,1.1),1.);}`);
+ gl.linkProgram(program);gl.useProgram(program);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh),gl.STATIC_DRAW);
+ for(const [name,n,offset] of [['pos',4,0],['uv',3,16]]){
+ const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,28,offset)}
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.enable(gl.DEPTH_TEST);
+ const loc=n=>gl.getUniformLocation(program,n),rot=loc('rot'),view=loc('view'),shift=loc('shift');
+ render=()=>{
+ gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform4f(rot,cos(yaw),sin(yaw),cos(pitch),sin(pitch));
+ gl.uniform4f(view,2*S/W,2*S/H,0,0);gl.uniform2f(shift,2*X/W-1,1-2*Y/H);
+ gl.drawArrays(gl.TRIANGLES,0,mesh.length/7);
+ };
 }
-let t=0,running=false,origin=0,frame,timer;
-function show(){
- nav.classList.remove('idle');clearTimeout(timer);
- if(running)timer=setTimeout(()=>nav.classList.add('idle'),2200);
+let W,H,S,X,Y,D;
+function project(x,y,z){
+ const depth=z*cos(yaw)-x*sin(yaw);
+ return [X+S*(x*cos(yaw)+z*sin(yaw)),Y-S*(y*cos(pitch)-depth*sin(pitch)),y*sin(pitch)+depth*cos(pitch)];
 }
-function run(on){
- cancelAnimationFrame(frame);
- running=on;origin=performance.now()-1000*t;
- play.setAttribute('aria-label',on?'Pause':'Play');
- $('path').setAttribute('d',on?'M4 2h4v16H4zM12 2h4v16h-4z':'M4 2L18 10L4 18Z');
- show();if(on)frame=requestAnimationFrame(tick);
+if(!gl){
+ const ctx=c.getContext('2d');
+ render=()=>{
+ ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);
+ const list=[];
+ for(let i=0;i<mesh.length;i+=42){
+ const a=project(mesh[i],mesh[i+1],mesh[i+2]),b=project(mesh[i+14],mesh[i+15],mesh[i+16]),d=project(mesh[i+7],mesh[i+8],mesh[i+9]);
+ if(a[0]<-100||a[0]>W+100||a[1]<-100||a[1]>H+100)continue;
+ list.push([a,b,d,i]);
+ }
+ list.sort((a,b)=>a[0][2]-b[0][2]);
+ for(const [a,b,d,i] of list){
+ ctx.setTransform((b[0]-a[0])*D,(b[1]-a[1])*D,(d[0]-a[0])*D,(d[1]-a[1])*D,a[0]*D,a[1]*D);
+ ctx.fillStyle=mesh[i+6]?'#21664f':'#3b0726';ctx.globalAlpha=1;ctx.fillRect(0,0,1.04,1.04);
+ if(!mesh[i+6]){ctx.globalAlpha=min(1,mesh[i+3]**3);ctx.drawImage(atlas,0,mesh[i+5]*4096,512,128,0,0,1,1)}
+ }
+ };
 }
-function tick(now){
- t=min(79,max(0,(now-origin)/1000));draw(t);
- if(t>=79)run(false);else frame=requestAnimationFrame(tick);
+function resize(){W=innerWidth;H=innerHeight;D=min(2,devicePixelRatio);c.width=W*D;c.height=H*D;draw()}
+function draw(){
+ S=min(W*.45,H*.295)*zoom;X=W/2+panX;Y=H*.397+panY;
+ render();$('#reset').textContent=+zoom.toFixed(1)+'×';
 }
-play.onclick=()=>{if(t>=79)t=0;run(!running)};
-$('#again').onclick=()=>{t=0;resetView();run(true)};
-range.oninput=()=>{t=Number(range.value);origin=performance.now()-1000*t;draw(t);show()};
-const fingers=new Map();
-let pending=0;
-function view(next,x,y,dx=0,dy=0){
- const s=max(1,min(32,next)),ratio=s/z;
- tx=max(W*(1-s),min(0,x-(x-tx)*ratio+dx));
- ty=max(H*(1-s),min(0,y-(y-ty)*ratio+dy));
- z=s;
- $('#scale').textContent=Number(z.toFixed(2))+'×';
- $('#less').disabled=z===1;$('#more').disabled=z===32;
- canvas.style.cursor=z>1?'grab':'zoom-in';
- $('main').style.visibility=z>1?'hidden':'visible';
- still=false;
- if(!pending)pending=requestAnimationFrame(()=>{pending=0;draw(t)});
+const pointers=new Map(),note=$('#note');let start,dragged;
+function pause(){hold=performance.now()+4000;note.textContent=''}
+function scale(f,x=X,y=Y,dx=0,dy=0){
+ pause();const next=min(32,max(1,zoom*f)),r=next/zoom;
+ panX=(X-x)*r+x+dx-W/2;panY=(Y-y)*r+y+dy-H*.397;
+ zoom=next;if(zoom===1)panX=panY=0;draw();
 }
-function resetView(){view(1,0,0)}
-function stepZoom(factor){
- const end=ease(49,54,t);
- const focusX=z===1?W*(.5-(portrait?0:.26)*end):W/2;
- const focusY=z===1?H*(.5-end*(portrait?.325:.16)):H/2;
- view(z*factor,focusX,focusY,W/2-focusX,H/2-focusY);
-}
-$('#more').onclick=()=>stepZoom(2);
-$('#less').onclick=()=>stepZoom(.5);
-$('#scale').onclick=resetView;
-canvas.onwheel=e=>{
- e.preventDefault();
- view(z*Math.exp(-e.deltaY*(e.deltaMode?.05:.002)),e.clientX,e.clientY);
+function reset(){pause();yaw=panX=panY=0;pitch=.48;zoom=1;draw()}
+$('#reset').onclick=reset;$('#more').onclick=()=>scale(2);$('#less').onclick=()=>scale(.5);
+$('#letter').onclick=()=>$('dialog').showModal();
+c.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.002),e.clientX,e.clientY)};
+function gesture(){const [a,b=a]=pointers.values();return [(a.x+b.x)/2,(a.y+b.y)/2,hypot(a.x-b.x,a.y-b.y)]}
+c.onpointerdown=e=>{
+ pause();c.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);start=e;dragged=pointers.size>1;
 };
-canvas.ondblclick=e=>z>1?resetView():view(3,e.clientX,e.clientY);
-function gesture(){
- const [a,b=a]=fingers.values();
- return [(a.x+b.x)/2,(a.y+b.y)/2,Math.hypot(a.x-b.x,a.y-b.y)];
-}
-canvas.onpointerdown=e=>{
- canvas.setPointerCapture(e.pointerId);
- fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+c.onpointermove=e=>{
+ if(!pointers.has(e.pointerId))return;
+ const [x,y,d]=gesture();pointers.set(e.pointerId,e);const [u,v,l]=gesture();
+ if(hypot(e.x-start.x,e.y-start.y)>4)dragged=true;
+ if(d)return scale(l/d,x,y,u-x,v-y);
+ if(e.shiftKey)return scale(1,x,y,u-x,v-y);
+ yaw+=(u-x)*3/S;pitch+=(v-y)*3/S;draw();
 };
-canvas.onpointermove=e=>{
- if(!fingers.has(e.pointerId))return;
- const [x,y,d]=gesture();
- fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
- const [nx,ny,nd]=gesture();
- if(d||z>1)view(d?z*nd/d:z,x,y,nx-x,ny-y);
+c.onpointerup=e=>{
+ pointers.delete(e.pointerId);pause();
+ if(dragged||pointers.size)return;
+ let best=Infinity,id=-1;
+ for(const p of centers){
+ const [x,y,z]=project(...p),dist=hypot(e.x-x,e.y-y);
+ const score=dist-z*min(25,S*.04);
+ if(dist<max(14,S*.04)&&score<best){best=score;id=p[3]}
+ }
+ if(id>=0)note.textContent=words[id];
 };
-canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>fingers.delete(e.pointerId);
-window.onresize=()=>{resize();resetView()};
-resetView();
-window.onpointermove=window.onpointerdown=show;
+c.onpointercancel=c.onlostpointercapture=e=>pointers.delete(e.pointerId);
 window.onkeydown=e=>{
- if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.key==='+'||e.key==='=')stepZoom(2);
- if(e.key==='-')stepZoom(.5);
- if(e.key==='0'||e.key==='Escape')resetView();
- if(e.code==='Space'&&e.target===document.body){e.preventDefault();play.click()}
+ if(e.ctrlKey||e.metaKey||$('dialog').open)return;
+ if(e.key==='0'||e.key==='Escape')reset();
+ if(e.key==='+'||e.key==='=')scale(2);
+ if(e.key==='-')scale(.5);
+ if(e.key.startsWith('Arrow')){pause();yaw+=(e.key==='ArrowRight')*.15-(e.key==='ArrowLeft')*.15;pitch+=(e.key==='ArrowDown')*.15-(e.key==='ArrowUp')*.15;draw()}
 };
-document.onvisibilitychange=()=>{if(running&&!document.hidden)origin=performance.now()-1000*t};
-draw(0);run(!matchMedia('(prefers-reduced-motion: reduce)').matches);
-</script>
-</html>
+window.onresize=resize;resize();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function spin(now){
+ if(now-last>(gl?30:100)){
+ if(!pointers.size&&now>hold&&zoom===1&&!reduced.matches&&!$('dialog').open){
+ yaw+=min(200,now-last)*.00016;note.textContent='';draw()
+ }
+ last=now;
+ }
+ requestAnimationFrame(spin)
+}
+requestAnimationFrame(spin);
+</script></html>
